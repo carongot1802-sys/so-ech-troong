@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Sổ ếch Troong</title>
+<meta name="claude:search" content="Sổ theo dõi công việc tư vấn viên tại một trung tâm tiếng Pháp. Người dùng quản lý khách hàng, tính số buổi học, ghi việc hằng ngày trên lịch, soạn tin nhắn từ văn mẫu, tìm nhanh trong sổ tay, hỏi chatbot ếch, xuất bảng ra Excel, theo dõi bài đăng và tính lương thưởng. Giao diện xanh mint, có con ếch nhảy qua ao sen. Dạng CRM, sales tracker cá nhân.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--chu:"EB Garamond",Garamond,"Palatino Linotype",Georgia,serif;--tua:"Playfair Display","EB Garamond",Georgia,serif;color-scheme:light dark;--bg:light-dark(#f3fcf7,#0b231d);--card:light-dark(#fff,#12332a);--mint:light-dark(#b5eed4,#17493b);--mint2:light-dark(#dcf7ea,#153d32);--ink:light-dark(#12382d,#e4f7ee);--sub:light-dark(#47695d,#a3c9ba);--line:light-dark(#c4e6d6,#265546);--go:light-dark(#0c7a56,#7fe3b8);--goink:light-dark(#fff,#08251c);--pink:light-dark(#c2286f,#ff9cc6);--pinkbg:light-dark(#fde6f0,#4a2238);--warn:light-dark(#fff0c9,#4a3c14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.5 var(--chu);font-variant-numeric:lining-nums;overflow-x:clip}
+h1,h2,h3{font-family:var(--tua);line-height:1.2;margin:0;font-weight:650;font-variant-numeric:lining-nums}h1{font-style:italic}
+h1{font-size:clamp(28px,4.4vw,40px)}h2{font-size:28px;margin-bottom:8px}.head h2{margin-bottom:0}h3{font-size:21px}p{margin:.4em 0}a{color:var(--go)}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}.scroll{overflow-x:auto}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--mint);position:relative}
+.top{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:20px}
+#save{font-size:16.5px;color:var(--sub)}#save.err{color:var(--pink);font-weight:600}
+#pond{position:relative;height:118px;overflow-x:clip;overflow-y:visible;max-width:1240px;margin:auto}
+.pad{position:absolute;bottom:12px;width:min(92px,17vw);height:22px;border-radius:50%;background:#3fa574;box-shadow:0 6px 0 #2f8a5f;transform:translateX(-50%)}
+.pad::after{content:"";position:absolute;left:44%;top:0;border:8px solid transparent;border-top:12px solid var(--mint)}
+.pad.f::before{content:"";position:absolute;right:4px;top:-13px;width:26px;height:18px;background:#f48bb8;clip-path:polygon(50% 0,64% 34%,100% 20%,80% 100%,20% 100%,0 20%,36% 34%)}
+#frog{position:absolute;left:0;bottom:22px;width:66px;height:58px;margin-left:-33px;padding:0;border:0;background:none;cursor:pointer}
+#frog svg{display:block;width:100%;height:100%;overflow:visible}
+nav{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav .w{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;font-size:19px;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:500;border-bottom:3px solid transparent}
+nav a.on{border-color:var(--pink);font-weight:600}
+</style>
+<header><div class="w top"><div><h1>Sổ ếch Troong</h1><p id="nhac"></p></div><div id="tim-khung" role="search"><input id="timkiem" type="search" autocomplete="off" placeholder="Tìm khách, tài liệu, quy định, văn mẫu" aria-label="Tìm trong toàn bộ sổ" role="combobox" aria-expanded="false" aria-controls="kq"><div id="kq" role="listbox" aria-label="Kết quả" hidden></div></div><span id="save" role="status">Đang mở sổ...</span></div>
+<div id="pond" aria-hidden="false"><button id="frog" aria-label="Chọc con ếch nhảy" title="Chọc mình đi"><svg viewBox="0 0 66 58"><ellipse cx="12" cy="49" rx="12" ry="7" fill="#4fae5c"/><ellipse cx="54" cy="49" rx="12" ry="7" fill="#4fae5c"/><ellipse cx="33" cy="37" rx="25" ry="19" fill="#74cf6c"/><ellipse cx="33" cy="44" rx="16" ry="11" fill="#dcf6b9"/><circle cx="19" cy="15" r="11" fill="#74cf6c"/><circle cx="47" cy="15" r="11" fill="#74cf6c"/><circle cx="19" cy="15" r="7" fill="#fff"/><circle cx="47" cy="15" r="7" fill="#fff"/><circle cx="21" cy="16" r="4" fill="#12382d"/><circle cx="49" cy="16" r="4" fill="#12382d"/><circle cx="22.500" cy="14" r="1.300" fill="#fff"/><circle cx="50.500" cy="14" r="1.300" fill="#fff"/><path d="M22 32q11 9 22 0" fill="none" stroke="#12382d" stroke-width="2.200" stroke-linecap="round"/><circle cx="15" cy="32" r="4" fill="#f9a8c4"/><circle cx="51" cy="32" r="4" fill="#f9a8c4"/><ellipse cx="22" cy="54" rx="7" ry="3.500" fill="#4fae5c"/><ellipse cx="44" cy="54" rx="7" ry="3.500" fill="#4fae5c"/></svg></button></div></header>
+<nav aria-label="Các mục"><div class="w" id="nav"></div></nav>
+<style>
+main{padding-block:26px 70px;min-height:60vh}
+section{margin-bottom:34px}.head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.g2{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));align-items:start}
+.g3{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.flow .on{background:var(--mint);font-weight:650}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,46%),1fr));background:var(--mint2);border-radius:18px;padding:6px}
+.nums div{padding:12px 14px;font-size:16.5px;color:var(--sub)}.nums b{display:block;white-space:nowrap;font:650 clamp(20px,2.6vw,26px)/1.25 var(--tua);font-variant-numeric:lining-nums;color:var(--ink)}
+button,.btn{font:500 18px/1.2 var(--chu);min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.go{background:var(--go);color:var(--goink);border-color:var(--go);font-weight:600}.sm{min-height:38px;padding:6px 12px;font-size:17px}.del{color:var(--pink)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input,select,textarea{font:18px/1.4 var(--chu);font-variant-numeric:lining-nums;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%;min-height:44px}
+textarea{min-height:90px;resize:vertical;field-sizing:content;max-height:70vh}
+input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--go);flex:none}
+label{display:block;font-size:16.5px;color:var(--sub);font-weight:500}label>input,label>select,label>textarea{margin-top:4px}
+.f{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}.full{grid-column:1/-1}
+.days{display:flex;flex-wrap:wrap;gap:6px}.days label{display:flex;gap:6px;align-items:center;color:var(--ink);background:var(--mint2);padding:8px 10px;border-radius:10px}.days input{margin:0}
+.tag{display:inline-block;white-space:nowrap;font-size:16px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--mint2)}.tag.hot{background:var(--pinkbg);color:var(--pink)}.tag.mid{background:var(--warn)}
+.sub{color:var(--sub);font-size:17px}.note{background:var(--warn);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:18px}
+table{border-collapse:collapse;width:100%;font-size:18px}th{text-align:left;font-size:16px;color:var(--sub);font-weight:600;white-space:nowrap}th,td{padding:10px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+.link{border:0;background:none;padding:0;min-height:32px;font-size:inherit;color:var(--go);font-weight:600;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.task{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}
+.empty{text-align:center;padding:34px 16px;background:var(--mint2);border-radius:18px}
+.bar{height:14px;border-radius:9px;background:var(--mint2);overflow:hidden}.bar i{display:block;height:100%;background:var(--go)}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+details{border-bottom:1px solid var(--line);padding:4px 0}summary{cursor:pointer;padding:10px 0;font-weight:600;min-height:44px}
+ul{padding-left:20px;margin:.4em 0}li{margin:.25em 0}.log{max-height:420px;overflow:auto}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;z-index:9;max-width:90vw}
+@media(max-width:700px){#pond{height:92px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.4em}.stack td::before{content:attr(data-l);float:inline-start;width:7.4em;margin-inline-start:-8.3em;color:var(--sub);font-size:16px}.stack td:empty{display:none}.task{grid-template-columns:auto 1fr}.task .row{grid-column:2}}
+#nhac{margin:2px 0 0;font-style:italic}
+.cols{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.cols .card.nay{background:var(--mint2);border-color:var(--go)}
+.viec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.viec input,.viec i{margin-top:3px}
+.viec>i{width:12px;height:12px;border-radius:50%;margin:8px 5px 0;background:var(--pink)}.viec.xong b{text-decoration:line-through;font-weight:400;color:var(--sub)}
+.viec .row{margin-top:4px;gap:4px 14px}.viec .link{font-weight:500;font-size:17px}
+#fviec{display:grid;gap:10px;grid-template-columns:minmax(0,2.4fr) repeat(4,minmax(0,1fr));align-items:end}
+.thang{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.thang>span{text-align:center;color:var(--sub);font-size:16px}
+.thang button{min-height:78px;padding:6px 7px;text-align:left;display:flex;flex-direction:column;justify-content:flex-start;gap:2px;font-size:15px;line-height:1.25;overflow:hidden}.thang button b{font-size:18px}
+.thang .hn{background:var(--mint)}.thang .chon{outline:3px solid var(--pink);outline-offset:-1px}.thang .mo{opacity:.5}.thang em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;color:var(--sub)}
+.lich{display:grid;gap:18px;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:start}
+#bao{position:fixed;right:16px;bottom:16px;left:16px;max-width:430px;margin-left:auto;background:var(--card);border:2px solid var(--pink);border-radius:18px;padding:16px;z-index:8;box-shadow:0 10px 30px #0004}
+.thang u{display:none;text-decoration:none;font-size:14px;color:var(--pink);font-weight:600}
+@media(max-width:900px){.cols,.lich{grid-template-columns:minmax(0,1fr)}#fviec{grid-template-columns:1fr 1fr}#fviec .tenv{grid-column:1/-1}}
+@media(max-width:700px){.thang button{min-height:52px;align-items:center;padding:5px 2px}.thang em{display:none}.thang u{display:block}}
+/* bố cục thoáng */
+header{padding-bottom:0}.top{align-items:center;padding-top:18px;display:grid;grid-template-columns:auto minmax(220px,460px) auto;gap:10px 28px}.top>#save{justify-self:end;text-align:right;max-width:240px}
+#pond{height:84px}#pond .pad{transform:translateX(-50%) scale(.86)}
+main{padding-block:38px 120px}section{margin-bottom:38px}.head{margin-bottom:22px}
+.card{border:0;border-radius:22px;padding:26px;box-shadow:0 1px 3px #0c7a5614}
+.g2,.hai{gap:28px}.f{gap:18px 20px}h3{margin-bottom:8px}
+.hai{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}.cot{display:grid;gap:28px}
+.con{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:-14px 0 30px;padding:3px}.con button{flex:none;border:0;background:none;border-radius:99px;min-height:44px;padding:8px 18px;color:var(--sub)}.con button[aria-selected=true]{background:var(--mint);color:var(--ink);font-weight:600}
+.nhanh{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center}.nhanh>input{min-height:54px;font-size:20px;background:var(--card);padding-inline:18px;border-radius:16px}.nhanh .go{min-height:54px;border-radius:16px}.them{margin-top:16px}
+#fviec{display:block}.viec{padding:14px 0}.viec:last-of-type{border-bottom:0}.card textarea[data-note]{min-height:62px}
+.loc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px) auto;gap:14px;align-items:center;margin-bottom:22px}.tick{display:flex;gap:9px;align-items:center;white-space:nowrap}.tick input{margin:0}
+th,td{padding:14px 10px}tbody tr:last-child td{border-bottom:0}.nums{padding:14px;background:none;border-top:1px solid var(--line);border-radius:0}
+details{border-bottom:1px solid var(--line)}details:last-child{border-bottom:0}details>summary{padding:13px 0}details.moi{background:var(--mint2);border-radius:12px;padding-inline:12px}
+.menu{position:relative;border:0;padding:0}.menu summary{list-style:none;line-height:1.2;display:flex;align-items:center;padding:10px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:500}.menu summary::-webkit-details-marker{display:none}.menu>div{position:absolute;right:0;top:calc(100% + 6px);z-index:6;display:grid;gap:4px;background:var(--card);border-radius:14px;padding:8px;box-shadow:0 10px 30px #0003;width:max-content}.menu>div button{border:0;text-align:left}
+#tim-khung{position:relative}#timkiem{background:var(--card);border:0;border-radius:99px;padding-inline:20px;min-height:48px}
+#kq{position:absolute;top:calc(100% + 8px);left:0;width:max(100%,min(560px,92vw));max-height:min(68vh,560px);overflow-y:auto;background:var(--card);color:var(--ink);border-radius:18px;padding:10px;box-shadow:0 14px 44px #0004;z-index:20}
+.kg{padding:10px 12px 2px;color:var(--sub);font-size:16px}.kd{display:block;width:100%;border:0;background:none;text-align:left;padding:8px 12px;border-radius:10px;color:var(--ink);text-decoration:none;min-height:44px;line-height:1.3}.kd span{display:block;color:var(--sub);font-size:16.5px;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kd:hover,.kd.dang{background:var(--mint2)}
+#mochat{position:fixed;right:18px;bottom:18px;z-index:7;display:flex;gap:9px;align-items:center;border-radius:99px;background:var(--card);box-shadow:0 6px 22px #0003;font-weight:600;min-height:52px;padding-inline:16px 20px}
+#motim{position:fixed;right:166px;bottom:18px;z-index:7;border-radius:99px;box-shadow:0 6px 22px #0003;min-height:52px;padding-inline:20px;font-weight:600;border:0}
+#chat{position:fixed;right:18px;bottom:84px;z-index:8;width:min(430px,calc(100vw - 36px));height:min(640px,calc(100dvh - 110px));display:flex;flex-direction:column;background:var(--bg);border-radius:22px;box-shadow:0 16px 50px #0005;padding:16px 18px 10px}
+.ch{display:flex;justify-content:space-between;align-items:center}.ch .row{gap:16px}#chat-nd{flex:1;overflow-y:auto;padding:12px 0;display:flex;flex-direction:column;gap:12px}
+.tin{max-width:92%;padding:12px 16px;border-radius:18px;line-height:1.45}.tin.toi{align-self:end;background:var(--mint)}.tin.ech{align-self:start;background:var(--card)}.gd{display:block;padding-left:16px;text-indent:-12px}.gd::before{content:"•";display:inline-block;width:12px;text-indent:0}
+.goi,.nguon{display:flex;flex-wrap:wrap;gap:8px}.goi button,.nguon button{text-align:left}.nguon{margin:10px 0 4px}.nguon button{font-size:16px;background:var(--mint2);border:0}.ng{display:inline;min-height:0;padding:0 6px;border:0;border-radius:6px;background:var(--mint2);font-size:15px;line-height:1.3;margin-left:3px;color:var(--go)}
+#chat-f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}#chat-nhap{min-height:46px;max-height:140px;background:var(--card)}#chat>.sub{font-size:15px;margin:8px 0 0;line-height:1.3}
+#bao{bottom:86px;z-index:9}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr) auto}#tim-khung{grid-column:1/-1;grid-row:2}.hai{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){#pond{height:72px}main{padding-block:26px 110px}.card{padding:18px;border-radius:18px}.nhanh{grid-template-columns:minmax(0,1fr) auto}.nhanh>input{grid-column:1/-1}.nhanh .link{justify-self:end}.loc{grid-template-columns:minmax(0,1fr) auto}.loc>#tim{grid-column:1/-1}.con{margin-inline:-16px;padding-inline:16px}.menu>div{left:0;right:auto}#save{font-size:15px;max-width:150px!important}
+#chat{right:0;left:0;bottom:0;width:100%;height:min(86dvh,720px);border-radius:22px 22px 0 0;z-index:12}.top .menu>div{right:auto}}
+</style>
+<main class="w" id="main"></main>
+<button id="motim" hidden>Tìm kiếm</button>
+<button id="mochat" aria-expanded="false" aria-controls="chat"><svg viewBox="0 0 66 44" width="34" height="23" aria-hidden="true"><ellipse cx="33" cy="32" rx="27" ry="14" fill="#74cf6c"/><circle cx="18" cy="14" r="11" fill="#74cf6c"/><circle cx="48" cy="14" r="11" fill="#74cf6c"/><circle cx="18" cy="14" r="7" fill="#fff"/><circle cx="48" cy="14" r="7" fill="#fff"/><circle cx="20" cy="15" r="4" fill="#12382d"/><circle cx="50" cy="15" r="4" fill="#12382d"/><path d="M22 31q11 8 22 0" fill="none" stroke="#12382d" stroke-width="2.200" stroke-linecap="round"/></svg>Hỏi ếch</button>
+<aside id="chat" role="dialog" aria-label="Hỏi ếch" hidden><div class="ch"><h3>Hỏi ếch</h3><div class="row"><button class="link" id="chat-moi" type="button">Cuộc mới</button><button class="link" id="chat-dong" type="button">Đóng</button></div></div><div id="chat-nd" aria-live="polite"></div><form id="chat-f"><textarea id="chat-nhap" rows="1" placeholder="Hỏi về khóa học, quy định, khách..." aria-label="Câu hỏi"></textarea><button class="go" id="chat-gui">Hỏi</button></form><p class="sub">Tên khách trong sổ được đổi thành mã trước khi gửi cho Claude. Câu trả lời có thể sai, bấm số để xem nguồn.</p></aside>
+<div id="bao" role="alertdialog" aria-label="Nhắc việc" hidden></div>
+<div id="toast" role="status" hidden></div>
+<script src="data.js"></script><script src="kb.js"></script><script src="logic.js"></script><script src="hoi.js"></script><script src="app.js"></script>
+</body></html>
